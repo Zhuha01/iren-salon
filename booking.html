@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Онлайн-запис — Салон краси «Ірен», Рахів</title>
+  <meta name="description" content="Запишіться онлайн до салону краси «Ірен» у Рахові: оберіть послугу, майстра, дату та зручний час.">
+  <meta name="theme-color" content="#211a1b">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/booking.js"></script>
+</head>
+<body class="page-booking">
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Салон краси Ірен — на головну">
+        <span class="brand-word">IREN</span>
+        <span class="brand-sub">салон краси</span>
+      </a>
+      <nav class="nav" aria-label="Головна навігація">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html#services">Послуги</a></li>
+          <li><a class="nav-link" href="index.html#masters">Майстри</a></li>
+          <li><a class="nav-link" href="index.html#works">Роботи</a></li>
+          <li><a class="nav-link" href="index.html#reviews">Відгуки</a></li>
+          <li><a class="nav-link" href="index.html#contacts">Контакти</a></li>
+        </ul>
+        <a class="btn btn--gold header-cta" href="index.html">На головну</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <button class="mobile-nav-close" type="button" aria-label="Закрити меню">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <nav aria-label="Мобільна навігація">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="index.html#services">Послуги</a></li>
+        <li><a class="mobile-nav-link" href="index.html#masters">Майстри</a></li>
+        <li><a class="mobile-nav-link" href="index.html#works">Роботи</a></li>
+        <li><a class="mobile-nav-link" href="index.html#reviews">Відгуки</a></li>
+        <li><a class="mobile-nav-link" href="index.html#contacts">Контакти</a></li>
+        <li><a class="mobile-nav-link" href="booking.html">Записатися</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-nav-foot">
+      <span>вул. Київська, 1а, Рахів</span>
+      <a class="mobile-nav-phone" href="tel:+380937607471">093 760 74 71</a>
+      <span>Пн–Сб · 9:00–18:00</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="booking-hero">
+      <div class="container">
+        <a class="booking-back" href="index.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          На головну
+        </a>
+        <span class="hero-eyebrow">Салон краси · Рахів</span>
+        <h1 class="booking-title">Запис <em>онлайн</em></h1>
+        <p class="booking-sub">Оберіть послугу, майстра та зручний час — ми підтвердимо запис телефоном.</p>
+        <div class="stepper" aria-hidden="true">
+          <div class="step is-active" data-step="1"><span class="step-num">1</span><span>Послуга</span></div>
+          <span class="step-line"></span>
+          <div class="step" data-step="2"><span class="step-num">2</span><span>Майстер</span></div>
+          <span class="step-line"></span>
+          <div class="step" data-step="3"><span class="step-num">3</span><span>Час</span></div>
+          <span class="step-line"></span>
+          <div class="step" data-step="4"><span class="step-num">4</span><span>Дані</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-section">
+      <div class="container booking-layout">
+        <div class="booking-main">
+          <section class="panel" id="panel-service" aria-labelledby="panelServiceTitle">
+            <div class="panel-head">
+              <h2 class="panel-title" id="panelServiceTitle">Що робимо?</h2>
+              <p class="panel-sub">Оберіть напрям і послугу — покажемо вартість і тривалість.</p>
+            </div>
+            <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Напрями послуг"></div>
+            <div class="service-options" id="serviceOptions" role="group" aria-label="Послуги"></div>
+            <div class="panel-actions">
+              <span></span>
+              <button class="btn btn--wine" type="button" id="serviceNext" disabled>
+                Далі: майстер
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel" id="panel-master" aria-labelledby="panelMasterTitle" hidden>
+            <div class="panel-head">
+              <h2 class="panel-title" id="panelMasterTitle">До кого?</h2>
+              <p class="panel-sub" id="masterPanelSub">Майстри, які виконують обрану послугу.</p>
+            </div>
+            <div class="master-options" id="masterOptions" role="group" aria-label="Майстри"></div>
+            <div class="panel-actions">
+              <button class="btn-back" type="button" id="masterBack">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+                Назад
+              </button>
+              <button class="btn btn--wine" type="button" id="masterNext" disabled>
+                Далі: час
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel" id="panel-time" aria-labelledby="panelTimeTitle" hidden>
+            <div class="panel-head">
+              <h2 class="panel-title" id="panelTimeTitle">Коли вам зручно?</h2>
+              <p class="panel-sub">Вільні вікна з урахуванням тривалості послуги.</p>
+            </div>
+            <div class="date-strip" id="dateStrip" role="group" aria-label="Дата візиту"></div>
+            <div class="slots" id="slots" role="group" aria-label="Час візиту"></div>
+            <div class="slots-legend">
+              <span><i class="legend-dot"></i> вільно</span>
+              <span><i class="legend-dot legend-dot--busy"></i> зайнято</span>
+            </div>
+            <div class="panel-actions">
+              <button class="btn-back" type="button" id="timeBack">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+                Назад
+              </button>
+              <button class="btn btn--wine" type="button" id="timeNext" disabled>
+                Далі: дані
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel" id="panel-form" aria-labelledby="panelFormTitle" hidden>
+            <div class="panel-head">
+              <h2 class="panel-title" id="panelFormTitle">Ваші дані</h2>
+              <p class="panel-sub">Залиште імʼя та телефон — підтвердимо запис дзвінком.</p>
+            </div>
+            <form class="form-grid" id="bookingForm" novalidate>
+              <div class="field">
+                <label for="clientName">Імʼя</label>
+                <input id="clientName" name="name" type="text" autocomplete="name" placeholder="Як до вас звертатися" required>
+                <span class="field-error" id="nameError" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="clientPhone">Телефон</label>
+                <input id="clientPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required>
+                <span class="field-error" id="phoneError" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="clientComment">Побажання <span class="label-optional">(необовʼязково)</span></label>
+                <input id="clientComment" name="comment" type="text" placeholder="Наприклад: побажання до кольору">
+              </div>
+              <p class="form-note">Натискаючи «Підтвердити запис», ви погоджуєтесь, що салон звʼяжеться з вами для підтвердження візиту.</p>
+              <div class="panel-actions">
+                <button class="btn-back" type="button" id="formBack">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+                  Назад
+                </button>
+                <button class="btn btn--wine" type="submit">
+                  Підтвердити запис
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="success" id="panel-success" aria-labelledby="successTitle" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
+            </div>
+            <h2 class="success-title" id="successTitle">Запис прийнято</h2>
+            <p class="success-text">Дякуємо! Ми звʼяжемося з вами найближчим часом, щоб підтвердити візит.</p>
+            <div class="success-card">
+              <div><span>Послуга</span><b id="successService">—</b></div>
+              <div><span>Майстер</span><b id="successMaster">—</b></div>
+              <div><span>Дата</span><b id="successDate">—</b></div>
+              <div><span>Час</span><b id="successTime">—</b></div>
+              <div><span>Орієнтовна вартість</span><b id="successTotal">—</b></div>
+            </div>
+            <div class="success-actions">
+              <a class="btn btn--dark" href="index.html">На головну</a>
+              <button class="btn btn--gold" type="button" id="resetBooking">Записатися ще раз</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="summary-card" aria-label="Ваш запис">
+          <h2 class="summary-title">Ваш запис</h2>
+          <p class="summary-sub">Салон «Ірен» · Рахів</p>
+          <dl class="summary-rows">
+            <div class="summary-row"><dt>Послуга</dt><dd id="summaryService">—</dd></div>
+            <div class="summary-row"><dt>Майстер</dt><dd id="summaryMaster">—</dd></div>
+            <div class="summary-row"><dt>Дата</dt><dd id="summaryDate">—</dd></div>
+            <div class="summary-row"><dt>Час</dt><dd id="summaryTime">—</dd></div>
+            <div class="summary-row"><dt>Тривалість</dt><dd id="summaryDuration">—</dd></div>
+          </dl>
+          <div class="summary-total">
+            <span>Орієнтовно</span>
+            <strong id="summaryTotal">—</strong>
+          </div>
+          <p class="summary-note">Точна вартість залежить від довжини, густоти та обраних матеріалів. Майстер підтвердить ціну перед початком.</p>
+        </aside>
+      </div>
+      <p class="container booking-note">Якщо плани зміняться — будь ласка, попередьте салон за телефоном <a href="tel:+380937607471">093 760 74 71</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-word">IREN</span>
+            <span class="brand-sub">салон краси</span>
+          </a>
+          <p class="footer-note">Салон краси в центрі Рахова. Волосся, нігті, вії, брови та макіяж — в одному місці.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Навігація у футері">
+          <a href="index.html#services">Послуги</a>
+          <a href="index.html#masters">Майстри</a>
+          <a href="index.html#works">Роботи</a>
+          <a href="index.html#reviews">Відгуки</a>
+          <a href="index.html#contacts">Контакти</a>
+          <a href="booking.html">Запис</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Салон краси «Ірен». Усі права захищені.</span>
+        <span>Рахів, вул. Київська, 1а</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
