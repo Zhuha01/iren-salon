@@ -81,6 +81,7 @@
   var phoneError = document.getElementById('phoneError');
   var resetButton = document.getElementById('resetBooking');
   var successPanel = document.getElementById('panel-success');
+  var calendarLink = document.getElementById('calendarLink');
 
   var summary = {
     service: document.getElementById('summaryService'),
@@ -316,7 +317,10 @@
   }
 
   function renderMasterOptions() {
-    var masters = eligibleMasters();
+    var service = findService(state.serviceId);
+    var masters = service ? eligibleMasters() : MASTERS.filter(function (master) {
+      return master.cats.indexOf(state.cat) !== -1;
+    });
     var anySelected = state.masterId === 'any';
     var html = '<button class="master-option' + (anySelected ? ' is-selected' : '') + '" type="button" data-master="any" aria-pressed="' + anySelected + '">' +
       '<span class="master-option-photo master-option-photo--icon">' + ICON_USER + '</span>' +
@@ -330,7 +334,7 @@
     html += masters.map(function (master) {
       var selected = master.id === state.masterId;
       return '<button class="master-option' + (selected ? ' is-selected' : '') + '" type="button" data-master="' + master.id + '" aria-pressed="' + selected + '">' +
-        '<span class="master-option-photo"><img src="' + master.photo + '" alt="' + master.name + '" loading="lazy"></span>' +
+        '<span class="master-option-photo"><img src="' + master.photo + '" alt="' + master.name + '"></span>' +
         '<span class="master-option-info">' +
           '<span class="master-option-name">' + master.name + '</span>' +
           '<span class="master-option-role">' + master.role + '</span>' +
@@ -501,6 +505,77 @@
     return null;
   }
 
+  function icsEscape(value) {
+    return String(value)
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\n/g, '\\n');
+  }
+
+  function icsLocalStamp(date) {
+    return date.getFullYear() + pad(date.getMonth() + 1) + pad(date.getDate()) + 'T' + pad(date.getHours()) + pad(date.getMinutes()) + '00';
+  }
+
+  function updateCalendarLink() {
+    if (!calendarLink) return;
+    var service = findService(state.serviceId);
+    if (!service || !state.dateKey || !state.time) {
+      calendarLink.hidden = true;
+      return;
+    }
+
+    var start = parseKey(state.dateKey);
+    var timeParts = state.time.split(':').map(Number);
+    start.setHours(timeParts[0], timeParts[1], 0, 0);
+    var end = new Date(start.getTime() + service.duration * 60000);
+    var master = state.masterId === 'any' ? 'Будь-який майстер' : (findMaster(state.masterId) ? findMaster(state.masterId).name : '');
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    var description = 'Послуга: ' + service.name + '\nМайстер: ' + master + '\nТелефон салону: +380 93 760 74 71';
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Iren Salon//Booking//UK',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:' + Date.now() + '@iren-salon',
+      'DTSTAMP:' + stamp,
+      'DTSTART:' + icsLocalStamp(start),
+      'DTEND:' + icsLocalStamp(end),
+      'SUMMARY:' + icsEscape('Салон «Ірен» — ' + service.name),
+      'LOCATION:' + icsEscape('вул. Київська, 1а, Рахів'),
+      'DESCRIPTION:' + icsEscape(description),
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+
+    var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    if (calendarLink.href.indexOf('blob:') === 0) {
+      URL.revokeObjectURL(calendarLink.href);
+    }
+    calendarLink.href = URL.createObjectURL(blob);
+    calendarLink.hidden = false;
+  }
+
+  function launchConfetti() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var colors = ['#c49a6c', '#7a2e3f', '#f8f2e9', '#211a1b'];
+    for (var i = 0; i < 28; i += 1) {
+      var piece = document.createElement('span');
+      piece.className = 'confetti';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDelay = (Math.random() * 0.4).toFixed(2) + 's';
+      piece.style.setProperty('--drift', (Math.random() * 120 - 60).toFixed(0) + 'px');
+      piece.style.width = (5 + Math.random() * 5).toFixed(0) + 'px';
+      piece.style.height = (9 + Math.random() * 6).toFixed(0) + 'px';
+      document.body.appendChild(piece);
+      window.setTimeout(function (node) {
+        return function () { if (node.parentNode) node.parentNode.removeChild(node); };
+      }(piece), 3200);
+    }
+  }
+
   function resetBooking() {
     state.cat = CATEGORIES[0].id;
     state.serviceId = null;
@@ -509,6 +584,10 @@
     state.time = null;
     form.reset();
     clearErrors();
+    if (calendarLink) {
+      if (calendarLink.href.indexOf('blob:') === 0) URL.revokeObjectURL(calendarLink.href);
+      calendarLink.hidden = true;
+    }
     renderCatTabs();
     renderServiceOptions();
     renderMasterOptions();
@@ -563,7 +642,9 @@
     if (!valid) return;
 
     updateSummary();
+    updateCalendarLink();
     goTo(5);
+    launchConfetti();
   });
 
   nameInput.addEventListener('input', function () {
@@ -586,9 +667,24 @@
 
   resetButton.addEventListener('click', resetBooking);
 
-  var initialCat = new URLSearchParams(window.location.search).get('cat');
+  var params = new URLSearchParams(window.location.search);
+  var initialCat = params.get('cat');
+  var initialService = findService(params.get('service'));
+  var initialMaster = findMaster(params.get('master'));
   var knownCat = CATEGORIES.filter(function (category) { return category.id === initialCat; })[0];
-  state.cat = knownCat ? knownCat.id : CATEGORIES[0].id;
+
+  if (initialService) {
+    state.cat = initialService.cat;
+  } else if (knownCat) {
+    state.cat = knownCat.id;
+  } else if (initialMaster) {
+    state.cat = initialMaster.cats[0];
+  } else {
+    state.cat = CATEGORIES[0].id;
+  }
+
+  if (initialService && initialService.cat === state.cat) state.serviceId = initialService.id;
+  if (initialMaster && initialMaster.cats.indexOf(state.cat) !== -1) state.masterId = initialMaster.id;
 
   renderCatTabs();
   renderServiceOptions();

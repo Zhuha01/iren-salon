@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Роботи — Салон краси «Ірен», Рахів</title>
+  <meta name="description" content="Портфоліо салону краси «Ірен» у Рахові: фарбування, манікюр, вії, брови, макіяж і атмосфера салону.">
+  <meta name="theme-color" content="#211a1b">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="page-inner">
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Салон краси Ірен — на головну">
+        <span class="brand-word">IREN</span>
+        <span class="brand-sub">салон краси</span>
+      </a>
+      <nav class="nav" aria-label="Головна навігація">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="services.html">Послуги</a></li>
+          <li><a class="nav-link" href="masters.html">Майстри</a></li>
+          <li><a class="nav-link is-active" href="works.html" aria-current="page">Роботи</a></li>
+          <li><a class="nav-link" href="reviews.html">Відгуки</a></li>
+          <li><a class="nav-link" href="contacts.html">Контакти</a></li>
+        </ul>
+        <a class="btn btn--gold header-cta" href="booking.html">Записатися</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <button class="mobile-nav-close" type="button" aria-label="Закрити меню">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <nav aria-label="Мобільна навігація">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="services.html">Послуги</a></li>
+        <li><a class="mobile-nav-link" href="masters.html">Майстри</a></li>
+        <li><a class="mobile-nav-link is-active" href="works.html">Роботи</a></li>
+        <li><a class="mobile-nav-link" href="reviews.html">Відгуки</a></li>
+        <li><a class="mobile-nav-link" href="contacts.html">Контакти</a></li>
+        <li><a class="mobile-nav-link" href="booking.html">Записатися</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-nav-foot">
+      <span>вул. Київська, 1а, Рахів</span>
+      <a class="mobile-nav-phone" href="tel:+380937607471">093 760 74 71</a>
+      <span>Пн–Сб · 9:00–18:00</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="page-hero page-hero--works">
+      <div class="container">
+        <nav class="crumbs" aria-label="Навігаційний ланцюжок">
+          <a href="index.html">Головна</a>
+          <span class="crumb-sep">/</span>
+          <span aria-current="page">Роботи</span>
+        </nav>
+        <span class="hero-eyebrow">Портфоліо · Рахів</span>
+        <h1 class="page-title">Роботи, які <em>говорять</em></h1>
+        <p class="page-sub">Фарбування, нігті, вії, брови та макіяж — добірка напрямів салону. Натисніть на фото, щоб роздивитися деталі.</p>
+        <div class="hero-meta">
+          <span class="chip">13 робіт</span>
+          <span class="chip">6 напрямів</span>
+          <span class="chip">Натисніть на фото</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream">
+      <div class="container">
+        <div class="works-toolbar">
+          <div class="works-filter" role="group" aria-label="Фільтр робіт">
+            <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">Усі</button>
+            <button class="filter-chip" type="button" data-filter="hair" aria-pressed="false">Волосся</button>
+            <button class="filter-chip" type="button" data-filter="nails" aria-pressed="false">Нігті</button>
+            <button class="filter-chip" type="button" data-filter="lashes" aria-pressed="false">Вії</button>
+            <button class="filter-chip" type="button" data-filter="brows" aria-pressed="false">Брови</button>
+            <button class="filter-chip" type="button" data-filter="makeup" aria-pressed="false">Макіяж</button>
+            <button class="filter-chip" type="button" data-filter="salon" aria-pressed="false">Салон</button>
+          </div>
+          <span class="works-count" id="worksCount" aria-live="polite">13 робіт</span>
+        </div>
+
+        <div class="works-grid" id="worksGrid">
+          <button class="work-card" type="button" data-cat="hair" data-lightbox data-full="img/hair.jpg" data-caption="Фарбування та укладка">
+            <img src="img/hair.jpg" alt="Фарбування та укладка волосся" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Волосся</span><span class="work-card-title">Фарбування та укладка</span></span>
+          </button>
+          <button class="work-card" type="button" data-cat="hair" data-lightbox data-full="img/hair-pink.jpg" data-caption="Яскравий відтінок">
+            <img src="img/hair-pink.jpg" alt="Яскраве фарбування волосся" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Волосся</span><span class="work-card-title">Яскравий відтінок</span></span>
+          </button>
+          <button class="work-card" type="button" data-cat="nails" data-lightbox data-full="img/nails.jpg" data-caption="Манікюр з покриттям">
+            <img src="img/nails.jpg" alt="Манікюр з покриттям" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Нігті</span><span class="work-card-title">Манікюр з покриттям</span></span>
+          </button>
+          <button class="work-card" type="button" data-cat="nails" data-lightbox data-full="img/nails-pink.jpg" data-caption="Рожевий гель-лак">
+            <img src="img/nails-pink.jpg" alt="Рожевий гель-лак" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Нігті</span><span class="work-card-title">Рожевий гель-лак</span></span>
+          </button>
+          <button class="work-card" type="button" data-cat="lashes" data-lightbox data-full="img/lashes.jpg" data-caption="Нарощування вій">
+            <img src="img/lashes.jpg" alt="Нарощування вій" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Вії</span><span class="work-card-title">Нарощування вій</span></span>
+          </button>
+          <button class="work-card" type="button" data-cat="lashes" data-lightbox data-full="img/lashes-close.jpg" data-caption="Деталь обʼєму">
+            <img src="img/lashes-close.jpg" alt="Деталь нарощування вій" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Вії</span><span class="work-card-title">Деталь обʼєму</span></span>
+          </button>
+          <button class="work-card" type="button" data-cat="brows" data-lightbox data-full="img/brows.jpg" data-caption="Корекція та фарбування брів">
+            <img src="img/brows.jpg" alt="Корекція та фарбування брів" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Брови</span><span class="work-card-title">Корекція та фарбування</span></span>
+          </button>
+          <button class="work-card" type="button" data-cat="brows" data-lightbox data-full="img/brows-close.jpg" data-caption="Процес корекції брів">
+            <img src="img/brows-close.jpg" alt="Процес корекції брів" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Брови</span><span class="work-card-title">Процес корекції</span></span>
+          </button>
+          <button class="work-card" type="button" data-cat="makeup" data-lightbox data-full="img/makeup.jpg" data-caption="Вечірній макіяж">
+            <img src="img/makeup.jpg" alt="Вечірній макіяж" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Макіяж</span><span class="work-card-title">Вечірній макіяж</span></span>
+          </button>
+          <button class="work-card" type="button" data-cat="makeup" data-lightbox data-full="img/makeup-flatlay.jpg" data-caption="Палітра відтінків">
+            <img src="img/makeup-flatlay.jpg" alt="Палітра для макіяжу" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Макіяж</span><span class="work-card-title">Палітра відтінків</span></span>
+          </button>
+          <button class="work-card" type="button" data-cat="makeup" data-lightbox data-full="img/makeup-products.jpg" data-caption="Деталі образу">
+            <img src="img/makeup-products.jpg" alt="Косметика для макіяжу" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Макіяж</span><span class="work-card-title">Деталі образу</span></span>
+          </button>
+          <button class="work-card" type="button" data-cat="salon" data-lightbox data-full="img/salon-chairs.jpg" data-caption="Зала салону">
+            <img src="img/salon-chairs.jpg" alt="Зала салону краси Ірен" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Салон</span><span class="work-card-title">Зала салону</span></span>
+          </button>
+          <button class="work-card" type="button" data-cat="salon" data-lightbox data-full="img/salon-interior.jpg" data-caption="Робоче місце">
+            <img src="img/salon-interior.jpg" alt="Робоче місце в салоні" loading="lazy">
+            <span class="work-card-overlay"><span class="work-card-tag">Салон</span><span class="work-card-title">Робоче місце</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div data-reveal>
+          <span class="kicker">Сподобалось?</span>
+          <h2 class="cta-title">Хочу <em>так само</em></h2>
+          <p class="cta-copy">Оберіть послугу та майстра — покажемо вільні вікна.</p>
+        </div>
+        <div class="cta-actions" data-reveal>
+          <a class="btn btn--gold" href="booking.html">Записатися онлайн</a>
+          <a class="btn btn--ghost" href="tel:+380937607471">Зателефонувати</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-word">IREN</span>
+            <span class="brand-sub">салон краси</span>
+          </a>
+          <p class="footer-note">Салон краси в центрі Рахова. Волосся, нігті, вії, брови та макіяж — в одному місці.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Навігація у футері">
+          <a href="services.html">Послуги</a>
+          <a href="masters.html">Майстри</a>
+          <a href="works.html">Роботи</a>
+          <a href="reviews.html">Відгуки</a>
+          <a href="contacts.html">Контакти</a>
+          <a href="booking.html">Запис</a>
+          <a href="privacy.html">Політика</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Салон краси «Ірен». Усі права захищені.</span>
+        <span>Рахів, вул. Київська, 1а</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

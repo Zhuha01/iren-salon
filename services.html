@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Послуги та ціни — Салон краси «Ірен», Рахів</title>
+  <meta name="description" content="Повний прайс салону краси «Ірен» у Рахові: фарбування, кератин, манікюр, педикюр, вії, брови, макіяж і зачіски.">
+  <meta name="theme-color" content="#211a1b">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="page-inner">
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Салон краси Ірен — на головну">
+        <span class="brand-word">IREN</span>
+        <span class="brand-sub">салон краси</span>
+      </a>
+      <nav class="nav" aria-label="Головна навігація">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="services.html" aria-current="page">Послуги</a></li>
+          <li><a class="nav-link" href="masters.html">Майстри</a></li>
+          <li><a class="nav-link" href="works.html">Роботи</a></li>
+          <li><a class="nav-link" href="reviews.html">Відгуки</a></li>
+          <li><a class="nav-link" href="contacts.html">Контакти</a></li>
+        </ul>
+        <a class="btn btn--gold header-cta" href="booking.html">Записатися</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <button class="mobile-nav-close" type="button" aria-label="Закрити меню">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <nav aria-label="Мобільна навігація">
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link is-active" href="services.html">Послуги</a></li>
+        <li><a class="mobile-nav-link" href="masters.html">Майстри</a></li>
+        <li><a class="mobile-nav-link" href="works.html">Роботи</a></li>
+        <li><a class="mobile-nav-link" href="reviews.html">Відгуки</a></li>
+        <li><a class="mobile-nav-link" href="contacts.html">Контакти</a></li>
+        <li><a class="mobile-nav-link" href="booking.html">Записатися</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-nav-foot">
+      <span>вул. Київська, 1а, Рахів</span>
+      <a class="mobile-nav-phone" href="tel:+380937607471">093 760 74 71</a>
+      <span>Пн–Сб · 9:00–18:00</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="page-hero page-hero--services">
+      <div class="container">
+        <nav class="crumbs" aria-label="Навігаційний ланцюжок">
+          <a href="index.html">Головна</a>
+          <span class="crumb-sep">/</span>
+          <span aria-current="page">Послуги</span>
+        </nav>
+        <span class="hero-eyebrow">Послуги · Рахів</span>
+        <h1 class="page-title">Послуги та <em>ціни</em></h1>
+        <p class="page-sub">Повний прайс салону: волосся, нігті, вії, брови, макіяж і зачіски. Ціни вказані діапазоном — точну вартість майстер підтвердить на консультації.</p>
+        <div class="hero-meta">
+          <span class="chip">6 напрямів краси</span>
+          <span class="chip">Онлайн-запис</span>
+          <span class="chip">Пн–Сб · 9:00–18:00</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream">
+      <div class="container">
+        <nav class="anchor-nav" aria-label="Категорії послуг">
+          <a class="anchor-chip" href="#hair">Волосся</a>
+          <a class="anchor-chip" href="#nails">Манікюр</a>
+          <a class="anchor-chip" href="#pedicure">Педикюр</a>
+          <a class="anchor-chip" href="#lashes">Вії</a>
+          <a class="anchor-chip" href="#brows">Брови</a>
+          <a class="anchor-chip" href="#makeup">Макіяж і зачіски</a>
+        </nav>
+
+        <div class="prices-layout">
+          <article class="price-category" id="hair" data-reveal>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>
+            </span>
+            <span class="kicker">Волосся</span>
+            <h2>Фарбування та догляд</h2>
+            <p class="price-lead">Складні техніки, відновлення та нарощування — з підбором догляду після процедури.</p>
+            <ul class="price-table">
+              <li class="price-line"><span class="price-name">Складне фарбування</span><span class="price-meta">+ фарба 200–500 ₴</span><b>1 500–4 500 ₴</b></li>
+              <li class="price-line"><span class="price-name">Кератин / ботокс</span><b>1 500–4 000 ₴</b></li>
+              <li class="price-line"><span class="price-name">Відновлення волосся</span><b>1 000–2 500 ₴</b></li>
+              <li class="price-line"><span class="price-name">Нарощування волосся</span><b>3 500–6 500 ₴</b></li>
+            </ul>
+            <a class="service-link" href="booking.html?cat=hair">Записатися <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+
+          <article class="price-category" id="nails" data-reveal>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8.5h7l1.2 12h-9.4l1.2-12Z"/><path d="M10 8.5V5.5h4v3"/><path d="M11 3.2h2"/><path d="M10.5 13h3"/></svg>
+            </span>
+            <span class="kicker">Нігті</span>
+            <h2>Манікюр</h2>
+            <p class="price-lead">Акуратна форма, покриття та укріплення — для щоденного вигляду або особливої події.</p>
+            <ul class="price-table">
+              <li class="price-line"><span class="price-name">Гель-лак</span><b>500–550 ₴</b></li>
+              <li class="price-line"><span class="price-name">Укріплення гелем</span><b>550–600 ₴</b></li>
+              <li class="price-line"><span class="price-name">Нарощування нігтів</span><b>700–950 ₴</b></li>
+              <li class="price-line"><span class="price-name">Корекція</span><b>550–700 ₴</b></li>
+              <li class="price-line"><span class="price-name">Чоловічий манікюр</span><b>350 ₴</b></li>
+            </ul>
+            <a class="service-link" href="booking.html?cat=nails">Записатися <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+
+          <article class="price-category" id="pedicure" data-reveal>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5c-3.9 0-7-2.4-7-5.4 2.3 0 4.2 1 5.4 2.7.2-2.4.8-4.7 1.6-7 .8 2.3 1.4 4.6 1.6 7 1.2-1.7 3.1-2.7 5.4-2.7 0 3-3.1 5.4-7 5.4Z"/><path d="M12 10.8C10.6 9.5 9.9 7.8 9.9 6c1.4.4 2.1 2 2.1 4.8Zm0 0C13.4 9.5 14.1 7.8 14.1 6c-1.4.4-2.1 2-2.1 4.8Z"/></svg>
+            </span>
+            <span class="kicker">Нігті</span>
+            <h2>Педикюр</h2>
+            <p class="price-lead">Догляд за стопами та нігтями, зняття покриття — у комфортному темпі.</p>
+            <ul class="price-table">
+              <li class="price-line"><span class="price-name">Педикюр</span><b>500–650 ₴</b></li>
+              <li class="price-line"><span class="price-name">Зняття покриття</span><b>100 ₴</b></li>
+            </ul>
+            <a class="service-link" href="booking.html?cat=nails">Записатися <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+
+          <article class="price-category" id="lashes" data-reveal>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-5.6 10-5.6S22 12 22 12s-3.6 5.6-10 5.6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/><path d="M5.2 7.4 4.2 5.8M9.4 5.9 9.1 4M14.6 5.9l.3-1.9M18.8 7.4l1-1.6"/></svg>
+            </span>
+            <span class="kicker">Погляд</span>
+            <h2>Вії</h2>
+            <p class="price-lead">Від природного обʼєму до виразного мега-ефекту. Вартість залежить від кількості та довжини пучків.</p>
+            <ul class="price-table">
+              <li class="price-line"><span class="price-name">Нарощування 2D</span><b>600–750 ₴</b></li>
+              <li class="price-line"><span class="price-name">Нарощування 3D</span><b>650–850 ₴</b></li>
+              <li class="price-line"><span class="price-name">Нарощування 4D</span><b>700–850 ₴</b></li>
+              <li class="price-line"><span class="price-name">Нарощування 5D</span><b>750–950 ₴</b></li>
+              <li class="price-line"><span class="price-name">Мега-обʼєм</span><b>900 ₴</b></li>
+              <li class="price-line"><span class="price-name">Ламінування вій</span><b>700 ₴</b></li>
+            </ul>
+            <a class="service-link" href="booking.html?cat=eyes">Записатися <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+
+          <article class="price-category" id="brows" data-reveal>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5c3.5-3.6 13.5-3.6 17 0"/><path d="M5 14.5s2.8 3.5 7 3.5 7-3.5 7-3.5"/><path d="M7 12.5h10"/></svg>
+            </span>
+            <span class="kicker">Погляд</span>
+            <h2>Брови</h2>
+            <p class="price-lead">Форма, колір і укладка — окремо або комплексом. Підбираємо під риси обличчя.</p>
+            <ul class="price-table">
+              <li class="price-line"><span class="price-name">Ламінування / укладка</span><b>500 ₴</b></li>
+              <li class="price-line"><span class="price-name">Комплексний догляд</span><b>550 ₴</b></li>
+              <li class="price-line"><span class="price-name">Корекція</span><b>100–150 ₴</b></li>
+              <li class="price-line"><span class="price-name">Фарбування</span><b>150 ₴</b></li>
+              <li class="price-line"><span class="price-name">Фарбування + корекція</span><b>200–300 ₴</b></li>
+            </ul>
+            <a class="service-link" href="booking.html?cat=eyes">Записатися <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+
+          <article class="price-category" id="makeup" data-reveal>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21h6V9H9v12Z"/><path d="M10 9V4.2l4 1.9V9"/><path d="M12 12.5v4.5"/></svg>
+            </span>
+            <span class="kicker">Образ</span>
+            <h2>Макіяж і зачіски</h2>
+            <p class="price-lead">Денний, вечірній або весільний образ. Можна замовити макіяж і зачіску разом.</p>
+            <ul class="price-table">
+              <li class="price-line"><span class="price-name">Денний макіяж</span><b>700–800 ₴</b></li>
+              <li class="price-line"><span class="price-name">Вечірній макіяж</span><b>900–1 000 ₴</b></li>
+              <li class="price-line"><span class="price-name">Весільний макіяж</span><b>1 500 ₴</b></li>
+              <li class="price-line"><span class="price-name">Зачіска</span><b>500–1 000 ₴</b></li>
+              <li class="price-line"><span class="price-name">Весільна зачіска</span><b>1 500 ₴</b></li>
+              <li class="price-line"><span class="price-name">Пучкові вії</span><b>150–200 ₴</b></li>
+            </ul>
+            <a class="service-link" href="booking.html?cat=makeup">Записатися <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </article>
+        </div>
+
+        <p class="reviews-note">Ціни з діючого прайсу салону. Вартість може відрізнятися залежно від довжини, густоти та обраних матеріалів; остаточну суму підтвердить майстер перед початком процедури.</p>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container faq-layout">
+        <div class="section-head" data-reveal>
+          <span class="kicker">Питання</span>
+          <h2>Перед <em>візитом</em></h2>
+          <p class="lead">Коротко про те, що варто знати перед записом.</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <div class="faq-item is-open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              Чи потрібно записуватися заздалегідь?
+              <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-answer"><p>Так, краще записатися за 1–2 дні — особливо на фарбування, нарощування волосся чи вій. Якщо є вільне вікно, салон може прийняти й того самого дня.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Скільки триває візит?
+              <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-answer"><p>Манікюр — близько 1,5 години, вії — 2–3,5 години, складне фарбування — 3–4 години. Тривалість кожної послуги видно під час онлайн-запису.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Як формується ціна?
+              <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-answer"><p>У прайсі вказані діапазони. Точна вартість залежить від довжини, густоти, стану волосся чи нігтів і обраних матеріалів — майстер називає її після консультації.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Чи можна перенести запис?
+              <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-answer"><p>Так. Попередьте салон телефоном заздалегідь — підберемо інший зручний час.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Чи можна оплатити карткою?
+              <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-answer"><p>Так, у салоні можна оплатити готівкою або карткою.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div data-reveal>
+          <span class="kicker">Онлайн-запис</span>
+          <h2 class="cta-title">Обрали послугу? <em>Запишімося</em></h2>
+          <p class="cta-copy">Покажемо вільні вікна найближчих двох тижнів.</p>
+        </div>
+        <div class="cta-actions" data-reveal>
+          <a class="btn btn--gold" href="booking.html">Записатися онлайн</a>
+          <a class="btn btn--ghost" href="tel:+380937607471">Зателефонувати</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-word">IREN</span>
+            <span class="brand-sub">салон краси</span>
+          </a>
+          <p class="footer-note">Салон краси в центрі Рахова. Волосся, нігті, вії, брови та макіяж — в одному місці.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Навігація у футері">
+          <a href="services.html">Послуги</a>
+          <a href="masters.html">Майстри</a>
+          <a href="works.html">Роботи</a>
+          <a href="reviews.html">Відгуки</a>
+          <a href="contacts.html">Контакти</a>
+          <a href="booking.html">Запис</a>
+          <a href="privacy.html">Політика</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Салон краси «Ірен». Усі права захищені.</span>
+        <span>Рахів, вул. Київська, 1а</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
