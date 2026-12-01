@@ -73,6 +73,96 @@
     });
   }
 
+  var counters = document.querySelectorAll('[data-count]');
+  if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
+    var formatCounter = function (el, value) {
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      return value.toFixed(decimals) + (el.getAttribute('data-suffix') || '');
+    };
+
+    counters.forEach(function (el) {
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      el.textContent = (0).toFixed(decimals) + (el.getAttribute('data-suffix') || '');
+    });
+
+    var counterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        counterObserver.unobserve(el);
+        var target = parseFloat(el.getAttribute('data-count'));
+        var duration = 1400;
+        var start = null;
+
+        var tick = function (timestamp) {
+          if (start === null) start = timestamp;
+          var progress = Math.min((timestamp - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = formatCounter(el, target * eased);
+          if (progress < 1) requestAnimationFrame(tick);
+          else el.textContent = formatCounter(el, target);
+        };
+
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+
+    counters.forEach(function (el) { counterObserver.observe(el); });
+  }
+
+  if (!reduceMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('[data-magnetic]').forEach(function (button) {
+      button.addEventListener('pointermove', function (event) {
+        if (event.pointerType && event.pointerType !== 'mouse') return;
+        var rect = button.getBoundingClientRect();
+        var x = (event.clientX - rect.left - rect.width / 2) / rect.width;
+        var y = (event.clientY - rect.top - rect.height / 2) / rect.height;
+        button.style.transform = 'translate3d(' + (x * 7).toFixed(2) + 'px, ' + (y * 5).toFixed(2) + 'px, 0)';
+      });
+      button.addEventListener('pointerleave', function () {
+        button.style.transform = '';
+      });
+      button.addEventListener('blur', function () {
+        button.style.transform = '';
+      });
+    });
+  }
+
+  var experienceSteps = Array.prototype.slice.call(document.querySelectorAll('[data-experience-step]'));
+  var experienceImages = Array.prototype.slice.call(document.querySelectorAll('.experience-frame img'));
+  if (experienceSteps.length && experienceImages.length) {
+    var experienceCaption = document.querySelector('[data-experience-caption]');
+    var experienceIndex = document.querySelector('[data-experience-index]');
+    var currentExperience = -1;
+
+    var setExperience = function (index) {
+      if (index === currentExperience || !experienceSteps[index]) return;
+      currentExperience = index;
+      experienceSteps.forEach(function (step, i) {
+        step.classList.toggle('is-active', i === index);
+      });
+      experienceImages.forEach(function (image, i) {
+        image.classList.toggle('is-active', i === index);
+      });
+      if (experienceCaption) experienceCaption.textContent = experienceSteps[index].getAttribute('data-caption') || '';
+      if (experienceIndex) experienceIndex.textContent = ('0' + (index + 1)).slice(-2);
+    };
+
+    setExperience(0);
+
+    if ('IntersectionObserver' in window) {
+      var experienceObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var index = Number(entry.target.getAttribute('data-experience-step'));
+          if (!isNaN(index)) setExperience(index);
+        });
+      }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
+
+      experienceSteps.forEach(function (step) { experienceObserver.observe(step); });
+    }
+  }
+
   var todayHours = {
     0: 'Сьогодні вихідний',
     1: 'Сьогодні: 9:00–18:00',

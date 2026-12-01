@@ -102,12 +102,14 @@
 
   <main id="main">
     <section class="hero">
+      <span class="hero-orb hero-orb--gold" aria-hidden="true"></span>
+      <span class="hero-orb hero-orb--wine" aria-hidden="true"></span>
       <div class="container">
         <span class="hero-eyebrow">Салон краси · Рахів</span>
         <h1 class="hero-title">Салон краси <em>«Ірен»</em></h1>
         <p class="hero-sub">Фарбування, кератин, нарощування волосся, манікюр, педикюр, вії та брови. Усе для вашого образу — в одному місці, у центрі Рахова.</p>
         <div class="hero-actions">
-          <a class="btn btn--gold" href="booking.html">
+          <a class="btn btn--gold" href="booking.html" data-magnetic>
             Записатися онлайн
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -263,20 +265,70 @@
     <section class="stats-band" aria-label="Салон у цифрах">
       <div class="container stats-grid">
         <div class="stat">
-          <div class="stat-num">4.6<sup>★</sup></div>
+          <div class="stat-num" aria-label="4.6 зірок"><span data-count="4.6" data-decimals="1" aria-hidden="true">4.6</span><sup aria-hidden="true">★</sup></div>
           <div class="stat-label">рейтинг на Google</div>
         </div>
         <div class="stat">
-          <div class="stat-num">130+</div>
+          <div class="stat-num" aria-label="понад 130"><span data-count="130" data-suffix="+" aria-hidden="true">130+</span></div>
           <div class="stat-label">відгуків клієнтів</div>
         </div>
         <div class="stat">
-          <div class="stat-num">6</div>
+          <div class="stat-num" aria-label="6"><span data-count="6" aria-hidden="true">6</span></div>
           <div class="stat-label">напрямів краси</div>
         </div>
         <div class="stat">
-          <div class="stat-num">6</div>
+          <div class="stat-num" aria-label="6"><span data-count="6" aria-hidden="true">6</span></div>
           <div class="stat-label">днів на тиждень</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream experience" id="visit">
+      <div class="container experience-grid">
+        <div class="experience-intro" data-reveal>
+          <span class="kicker">Ваш візит</span>
+          <h2>Від першої розмови — <em>до результату</em></h2>
+          <p class="lead">Спокійний візит без поспіху: спершу обговорюємо, потім працюємо — і завершуємо доглядом, який легко повторити вдома.</p>
+        </div>
+
+        <div class="experience-visual" aria-hidden="true">
+          <div class="experience-frame">
+            <img class="is-active" src="img/salon-chairs.jpg" alt="" loading="lazy" decoding="async">
+            <img src="img/hair-pink.jpg" alt="" loading="lazy" decoding="async">
+            <img src="img/makeup-products.jpg" alt="" loading="lazy" decoding="async">
+            <div class="experience-caption">
+              <span data-experience-caption>Консультація</span>
+              <span class="experience-index"><b data-experience-index>01</b> / 03</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="experience-steps">
+          <article class="experience-step is-active" data-experience-step="0" data-image="img/salon-chairs.jpg" data-caption="Консультація">
+            <span class="experience-num">01</span>
+            <div>
+              <h3>Слухаємо</h3>
+              <p>Обговорюємо бажаний результат, стан волосся чи нігтів і підбираємо догляд, який вам підходить.</p>
+            </div>
+          </article>
+          <article class="experience-step" data-experience-step="1" data-image="img/hair-pink.jpg" data-caption="Створення образу">
+            <span class="experience-num">02</span>
+            <div>
+              <h3>Створюємо</h3>
+              <p>Майстер працює за узгодженим планом — уважно до деталей і без зайвих процедур.</p>
+            </div>
+          </article>
+          <article class="experience-step" data-experience-step="2" data-image="img/makeup-products.jpg" data-caption="Догляд">
+            <span class="experience-num">03</span>
+            <div>
+              <h3>Доглядаємо</h3>
+              <p>Показуємо результат, розповідаємо, як доглядати вдома, і плануємо наступний візит.</p>
+            </div>
+          </article>
+          <div class="experience-cta">
+            <a class="btn btn--dark btn--small" href="booking.html" data-magnetic>Обрати час</a>
+            <span>Онлайн або за телефоном</span>
+          </div>
         </div>
       </div>
     </section>
@@ -389,7 +441,7 @@
           <p class="cta-copy">Оберіть послугу, майстра та зручне вікно. Це займе близько хвилини.</p>
         </div>
         <div class="cta-actions" data-reveal>
-          <a class="btn btn--gold" href="booking.html">Записатися онлайн</a>
+          <a class="btn btn--gold" href="booking.html" data-magnetic>Записатися онлайн</a>
           <a class="btn btn--ghost" href="tel:+380937607471">Зателефонувати</a>
         </div>
       </div>
